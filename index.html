@@ -729,6 +729,416 @@ em{font-style:normal}
 .vn-portrait .photo-av{border-radius:16px}
 .sx-mode .ui-bar-mark.mini .photo-av{border-radius:5px}
 
+/* ==================================================================
+   橙光式装帧层 —— 在原有五套世界主题之上，统一一层"画框 / 字幕条"语言：
+   宋体标题 + 描边角饰 + 深色玻璃字幕条 + 立绘徽章 + 描金按钮。
+   所有颜色都取自各世界自己的 --accent / --accent-soft / --accent-ink。
+   ================================================================== */
+#deviceScreen{
+  --serif:"Songti SC","STSong","Songti TC","SimSun","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Source Han Serif CN",Georgia,"Times New Roman",serif;
+  --night:14,11,24;
+  --gold:var(--accent);
+}
+
+/* ---------------- 外壳：顶栏 ---------------- */
+#deviceScreen .topbar{
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.9));
+  border-bottom:none;box-shadow:0 1px 0 var(--line),0 12px 24px -20px rgba(30,25,60,.7);
+}
+#deviceScreen .brand-txt{font-family:var(--serif);font-weight:700;letter-spacing:.18em;font-size:14px}
+#deviceScreen .brand-mark{font-size:15px;text-shadow:0 0 12px var(--accent-soft)}
+#deviceScreen .tbtn{border-radius:7px;letter-spacing:.06em}
+#deviceScreen .crumb{font-family:var(--serif);letter-spacing:.1em;color:var(--accent-ink)}
+
+/* ---------------- 首页 ---------------- */
+#deviceScreen #screen-home,#deviceScreen #screen-setup{
+  background:
+    radial-gradient(460px 300px at 110% -40px,var(--accent-soft),transparent 68%),
+    radial-gradient(420px 300px at -30% 104%,var(--accent-soft),transparent 72%),
+    linear-gradient(180deg,#fdfcff,#ffffff 56%);
+}
+#deviceScreen .hero{padding:36px 2px 22px}
+#deviceScreen .hero-kicker{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--serif);
+  font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--accent-ink);margin-bottom:15px;
+}
+#deviceScreen .hero-kicker::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.8}
+#deviceScreen .hero-kicker::after{content:"❖";font-size:8px;color:var(--accent);letter-spacing:0;font-family:inherit}
+#deviceScreen .hero h1{font-family:var(--serif);font-size:34px;line-height:1.32;letter-spacing:.03em;font-weight:800}
+#deviceScreen .hero h1 em{filter:drop-shadow(0 6px 16px rgba(0,0,0,.1))}
+#deviceScreen .hero-desc{font-size:13.2px;line-height:1.95;color:var(--ink2)}
+#deviceScreen .hero-meta{
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11px;letter-spacing:.04em;
+}
+
+/* 世界卡：带书脊描边的封面卡 */
+#deviceScreen .sim-grid{gap:14px;margin-top:2px}
+#deviceScreen .sim-card{
+  border:1px solid var(--line);border-radius:14px;padding:18px 18px 13px;min-height:178px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.92) 52%,rgba(255,255,255,.98)),var(--img);
+  background-size:100% 100%,cover;background-position:center,center 24%;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 16px 32px -26px rgba(30,25,60,.7);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+}
+#deviceScreen .sim-card::before{height:2px;background:var(--cg);opacity:.95}
+#deviceScreen .sim-card:hover{
+  transform:translateY(-4px);border-color:var(--ci,var(--accent));
+  box-shadow:0 26px 44px -28px rgba(30,25,60,.75),0 0 0 1px var(--ci,var(--accent)) inset;
+}
+#deviceScreen .card-head{gap:11px;margin-bottom:10px}
+#deviceScreen .card-emoji{
+  width:36px;height:36px;border-radius:50%;font-size:16px;background:var(--cs);
+  box-shadow:0 0 0 1px rgba(255,255,255,.95) inset,0 0 0 3px rgba(255,255,255,.6);
+}
+#deviceScreen .card-title{font-family:var(--serif);font-size:17.5px;font-weight:800;letter-spacing:.07em;color:var(--ui-ink,#1c1b26)}
+#deviceScreen .card-en{letter-spacing:.18em;font-size:9px;opacity:.85}
+#deviceScreen .card-tag{font-size:12.4px;line-height:1.78;color:var(--ink2);max-width:100%}
+#deviceScreen .chip{background:rgba(255,255,255,.72);border:1px solid rgba(30,25,60,.07)}
+#deviceScreen .card-bottom{margin-top:12px;padding-top:11px;border-top:1px solid rgba(30,25,60,.07)}
+#deviceScreen .card-go{
+  display:inline-flex;align-items:center;gap:4px;padding:5px 13px;border-radius:20px;
+  border:1px solid currentColor;font-weight:750;font-size:11.5px;letter-spacing:.08em;
+  background:rgba(255,255,255,.74);transition:.24s;
+}
+#deviceScreen .sim-card:hover .card-go{background:var(--ci,var(--accent));color:#fff;border-color:transparent}
+
+/* 页脚说明卡 */
+#deviceScreen .home-foot{gap:12px;margin-top:26px}
+#deviceScreen .foot-card{
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;
+  background:linear-gradient(180deg,#fff,#fbfaff);
+  box-shadow:0 16px 30px -28px rgba(30,25,60,.7);
+}
+#deviceScreen .foot-card h3{font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;display:flex;align-items:center;gap:8px;margin-bottom:11px}
+#deviceScreen .foot-card h3::before{content:"◆";color:var(--accent);font-size:8px}
+#deviceScreen .foot-card ol,#deviceScreen .foot-card p{line-height:1.85}
+
+/* ---------------- 开局设定 ---------------- */
+#deviceScreen .setup-wrap{padding:30px 0 26px}
+#deviceScreen .setup-back{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:16px}
+#deviceScreen .setup-back:hover{color:var(--accent-ink)}
+#deviceScreen .setup-title{
+  font-family:var(--serif);font-size:29px;font-weight:800;letter-spacing:.05em;
+  position:relative;padding-bottom:16px;margin:0 0 16px;
+}
+#deviceScreen .setup-title::after{
+  content:"";position:absolute;left:0;bottom:0;width:76px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0));
+}
+#deviceScreen .setup-sub{font-size:13px;line-height:1.95;color:var(--ink2);margin-bottom:28px}
+#deviceScreen .setup-block{margin-bottom:28px}
+#deviceScreen .setup-label{
+  display:flex;align-items:center;gap:8px;font-family:var(--serif);
+  font-size:11.5px;font-weight:750;letter-spacing:.2em;color:var(--accent-ink);margin-bottom:11px;
+}
+#deviceScreen .setup-label::before{content:"◇";font-size:9px;color:var(--accent)}
+#deviceScreen .name-input{
+  border:1px solid var(--line);border-radius:9px;padding:13px 15px;
+  background:linear-gradient(180deg,#fff,#fdfcff);
+  box-shadow:0 12px 24px -22px rgba(30,25,60,.8);
+  font-family:var(--serif);font-weight:700;letter-spacing:.06em;
+}
+#deviceScreen .opt-list{gap:9px}
+#deviceScreen .opt{
+  position:relative;border:1px solid var(--line);border-radius:10px;padding:13px 40px 13px 16px;
+  background:linear-gradient(180deg,#fff,#fdfcff);transition:.2s;
+  box-shadow:0 12px 24px -24px rgba(30,25,60,.8);
+}
+#deviceScreen .opt::before{
+  content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;border-radius:2px;
+  background:var(--accent);opacity:0;transition:.2s;
+}
+#deviceScreen .opt::after{
+  content:"✓";position:absolute;right:13px;top:50%;width:19px;height:19px;
+  display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:10px;font-weight:800;opacity:0;transition:.2s;
+  transform:translateY(-50%) scale(.55);
+}
+#deviceScreen .opt:hover{border-color:var(--accent)}
+#deviceScreen .opt.on{
+  border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 0 0 1px var(--accent) inset,0 16px 26px -22px var(--accent);
+}
+#deviceScreen .opt.on::before{opacity:1}
+#deviceScreen .opt.on::after{opacity:1;transform:translateY(-50%) scale(1)}
+#deviceScreen .opt-t{font-size:13.6px;letter-spacing:.02em;margin-bottom:3px}
+#deviceScreen .opt-d{font-size:11.6px;line-height:1.7}
+#deviceScreen .setup-start{
+  border-radius:10px;padding:15px;font-family:var(--serif);font-size:15px;font-weight:750;
+  letter-spacing:.16em;background:var(--accent-grad);
+  box-shadow:0 18px 32px -16px var(--accent),0 0 0 1px rgba(255,255,255,.32) inset;
+}
+#deviceScreen .main-btn,#deviceScreen .sec-btn{border-radius:9px;letter-spacing:.04em}
+#deviceScreen #resumeBtn{font-family:var(--serif);letter-spacing:.1em}
+
+/* ---------------- 对局：舞台 ---------------- */
+#deviceScreen .vn{background:#0e0b18}
+#deviceScreen .vn-scene{
+  background-image:
+    linear-gradient(180deg,
+      rgba(var(--night),.46) 0%,rgba(var(--night),.06) 18%,rgba(var(--night),0) 42%,
+      rgba(var(--night),.48) 66%,rgba(var(--night),.90) 86%,rgba(var(--night),.97) 100%),
+    var(--human,var(--img));
+  background-size:100% 100%,cover;background-position:center,center 30%;
+  transition:filter .5s ease;
+}
+#deviceScreen .vn-scene.in-talk{filter:brightness(1.05) saturate(1.06)}
+#deviceScreen .vn-tint{background:radial-gradient(115% 78% at 50% 22%,rgba(var(--night),0) 52%,rgba(var(--night),.34) 100%)}
+
+/* 顶部信息条 */
+#deviceScreen .vn-hud{padding:12px 12px 0;align-items:flex-start;gap:8px}
+#deviceScreen .vn-chapter{
+  flex:1;min-width:0;font-family:var(--serif);
+  background:rgba(var(--night),.52);color:#fff;border:1px solid rgba(255,255,255,.14);
+  border-left:2px solid var(--accent);border-radius:5px;padding:6px 11px;
+  font-size:10.5px;font-weight:650;letter-spacing:.05em;line-height:1.6;
+  backdrop-filter:blur(9px);
+}
+#deviceScreen .vn-hud-group{gap:6px;flex:none}
+#deviceScreen .vn-hud-btn{
+  background:rgba(var(--night),.52);color:#fff;border:1px solid rgba(255,255,255,.16);
+  border-radius:5px;padding:6px 11px;font-size:10.5px;font-weight:650;letter-spacing:.1em;
+  white-space:nowrap;backdrop-filter:blur(9px);transition:.2s;font-family:var(--serif);
+}
+#deviceScreen .vn-hud-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 地点 + 环境旁白：合并成一条场景说明栏 */
+#deviceScreen .vn-place{display:none}
+#deviceScreen .vn-ambience{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  margin:8px 12px 0;
+  background:rgba(var(--night),.34);color:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.09);border-radius:5px;padding:8px 12px;
+  font-size:11px;line-height:1.7;letter-spacing:.03em;backdrop-filter:blur(9px);
+}
+#deviceScreen .vn-place-in:only-child{border-right:none;padding-right:0;margin-right:0}
+#deviceScreen .vn-place-in{
+  display:inline-block;font-style:normal;font-family:var(--serif);font-size:9.5px;font-weight:750;
+  letter-spacing:.18em;color:#fff;padding-right:10px;margin-right:8px;
+  border-right:1px solid rgba(255,255,255,.24);
+}
+
+/* 人物徽章 */
+#deviceScreen .vn-portrait{
+  right:12px;top:-30px;bottom:auto;width:60px;height:60px;opacity:1;z-index:3;
+  border-radius:50%;overflow:hidden;filter:none;
+  border:2px solid rgba(255,255,255,.6);
+  box-shadow:0 0 0 4px rgba(var(--night),.38),0 16px 30px -12px rgba(0,0,0,.75);
+  background:rgba(var(--night),.5);backdrop-filter:blur(4px);
+  transition:opacity .3s,transform .3s;
+}
+#deviceScreen .vn-portrait svg{width:100%;height:100%;display:block}
+#deviceScreen .vn-portrait .photo-av{border-radius:50%;background-size:260% auto;background-position:42% 24%}
+#deviceScreen .vn.choosing .vn-portrait{opacity:0;transform:scale(.9)}
+#deviceScreen .vn-portrait:empty{display:none}
+
+/* 字幕条 */
+#deviceScreen .vn-dialog{
+  margin:0 10px 6px;padding:20px 18px 24px;min-height:118px;border:none;border-radius:8px;
+  background:linear-gradient(180deg,rgba(var(--night),.80),rgba(var(--night),.90));
+  backdrop-filter:blur(12px) saturate(1.1);
+  box-shadow:0 22px 46px -20px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14) inset;
+  color:#fff;position:relative;overflow:visible;
+}
+#deviceScreen .vn-dialog::after{
+  content:"";position:absolute;inset:5px;border-radius:4px;pointer-events:none;
+  border:1px solid var(--accent);opacity:.28;
+}
+#deviceScreen .vn-name{
+  display:inline-flex;align-items:center;margin:-29px 8px 11px -4px;padding:5px 15px;
+  border:none;border-radius:5px;font-family:var(--serif);
+  font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#fff;
+  background:var(--accent-grad);
+  box-shadow:0 10px 20px -10px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.3) inset;
+}
+#deviceScreen .vn-name.narrator{
+  background:linear-gradient(180deg,#3b3552,#221d33);color:#cfc9de;
+  box-shadow:0 10px 20px -10px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.12) inset;
+}
+#deviceScreen .vn-face{width:26px;height:26px;margin-left:0;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 6px 12px -6px rgba(0,0,0,.8)}
+#deviceScreen .vn-face .photo-av{border-radius:6px}
+#deviceScreen .vn-text{
+  font-size:15px;line-height:1.95;letter-spacing:.02em;color:#f3f1fa;min-height:56px;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+#deviceScreen .vn-caret{color:#fff;font-size:9px;right:14px;bottom:10px}
+
+/* 对话内回应 */
+#deviceScreen .talk-replies{margin-top:12px;gap:7px}
+#deviceScreen .tr-label{color:rgba(255,255,255,.5);letter-spacing:.2em}
+#deviceScreen .talk-reply{
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:6px;padding:9px 12px;font-weight:600;
+}
+#deviceScreen .talk-reply:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateX(3px)}
+
+/* 选项条 */
+#deviceScreen .vn-choices{margin:0 10px 8px;gap:8px}
+#deviceScreen .vn-choices .choice{
+  border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:13px 16px 13px 18px;
+  background:linear-gradient(180deg,rgba(var(--night),.80),rgba(var(--night),.88));
+  backdrop-filter:blur(10px);color:#fff;overflow:hidden;
+  box-shadow:0 18px 34px -22px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08) inset;
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+#deviceScreen .vn-choices .choice::before{width:3px;background:var(--accent);opacity:.85}
+#deviceScreen .vn-choices .choice:hover{
+  transform:translateX(4px);border-color:var(--accent);
+  background:linear-gradient(180deg,rgba(var(--night),.86),rgba(var(--night),.92));
+  box-shadow:0 20px 36px -22px rgba(0,0,0,.9),0 0 0 1px var(--accent) inset,0 0 22px -8px var(--accent);
+}
+#deviceScreen .choice-t{
+  font-family:var(--serif);font-weight:700;font-size:14.2px;letter-spacing:.04em;
+  color:#fff;gap:9px;line-height:1.5;
+}
+#deviceScreen .choice-t .num{
+  flex:none;width:18px;height:18px;display:grid;place-items:center;border-radius:4px;
+  background:var(--accent);color:#fff;font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:0;
+}
+#deviceScreen .choice-d{color:rgba(255,255,255,.62);font-size:11.4px;line-height:1.65}
+#deviceScreen .choice-eff{margin-top:8px}
+#deviceScreen .choice-eff .eff{background:rgba(255,255,255,.1);color:rgba(255,255,255,.82)}
+#deviceScreen .choice-eff .eff.up{background:rgba(70,196,140,.2);color:#8ce3bb}
+#deviceScreen .choice-eff .eff.dn{background:rgba(224,110,130,.2);color:#ffb2be}
+#deviceScreen .choice-eff .eff.rel{background:rgba(150,130,255,.22);color:#cdc2ff}
+#deviceScreen .choice-eff .eff.fl{background:rgba(150,130,255,.22);color:#cdc2ff}
+
+/* 底部工具条 */
+#deviceScreen .vn-toolbar{
+  padding:5px 6px 9px;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  background:linear-gradient(180deg,rgba(var(--night),0),rgba(var(--night),.8) 55%);
+}
+#deviceScreen .vn-toolbar::-webkit-scrollbar{display:none}
+#deviceScreen .vn-toolbar button{
+  flex:none;position:relative;background:transparent;border:none;border-radius:0;
+  padding:7px 8px;color:rgba(255,255,255,.7);font-size:10.5px;font-weight:650;letter-spacing:.1em;
+  font-family:var(--serif);
+}
+#deviceScreen .vn-toolbar button+button::before{
+  content:"";position:absolute;left:0;top:50%;width:1px;height:9px;margin-top:-5px;background:rgba(255,255,255,.18);
+}
+#deviceScreen .vn-toolbar button:hover{color:#fff;background:transparent;border-color:transparent}
+#deviceScreen .vn-toolbar button.on{background:transparent;color:#fff}
+#deviceScreen .vn-toolbar button:hover::after,
+#deviceScreen .vn-toolbar button.on::after{
+  content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+}
+
+/* ---------------- 章节卡 ---------------- */
+#deviceScreen .vn-chaptercard{
+  background-color:#0e0b18;
+  background-image:linear-gradient(180deg,rgba(var(--night),.76),rgba(var(--night),.93)),var(--human,var(--img));
+  background-size:100% 100%,cover;background-position:center,center 30%;
+  color:#fff;
+}
+#deviceScreen .vn-chaptercard .cc-in{position:relative;max-width:300px;padding:36px 30px 32px;text-align:center}
+#deviceScreen .vn-chaptercard .cc-in::before,
+#deviceScreen .vn-chaptercard .cc-in::after{content:"";position:absolute;width:24px;height:24px}
+#deviceScreen .vn-chaptercard .cc-in::before{left:0;top:0;border-left:2px solid var(--accent);border-top:2px solid var(--accent)}
+#deviceScreen .vn-chaptercard .cc-in::after{right:0;bottom:0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent)}
+#deviceScreen .vn-chaptercard .cc-k{font-family:var(--serif);font-size:10.5px;letter-spacing:.36em;color:rgba(255,255,255,.68)}
+#deviceScreen .vn-chaptercard .cc-n{
+  font-family:var(--serif);font-size:32px;font-weight:800;letter-spacing:.14em;
+  margin:14px 0 12px;color:#fff;text-shadow:0 8px 28px rgba(0,0,0,.65);
+}
+#deviceScreen .vn-chaptercard .cc-d{font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.72);letter-spacing:.02em}
+#deviceScreen .vn-chaptercard .cc-goal{
+  display:inline-block;margin-top:16px;padding:5px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;
+  font-size:11px;letter-spacing:.08em;
+}
+#deviceScreen .vn-chaptercard .cc-t{
+  display:inline-block;margin-top:26px;padding:6px 18px;border:none;border-radius:20px;
+  background:var(--accent);color:#fff;font-size:10.5px;letter-spacing:.16em;font-weight:700;
+  box-shadow:0 12px 26px -12px var(--accent);animation:breathe 2.2s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.68}50%{opacity:1}}
+
+/* ---------------- 开场封面 ---------------- */
+#deviceScreen .cover{
+  padding:26px 24px 22px;color:#fff;background-color:#0e0b18;
+  background-image:
+    linear-gradient(180deg,
+      rgba(var(--night),.52) 0%,rgba(var(--night),.10) 24%,rgba(var(--night),.14) 46%,
+      rgba(var(--night),.74) 74%,rgba(var(--night),.96) 100%),
+    var(--human,var(--img));
+  background-size:100% 100%,cover;background-position:center,center 24%;
+}
+#deviceScreen .cover .cv-top,#deviceScreen .cover .cv-en{color:rgba(255,255,255,.86);letter-spacing:.28em}
+#deviceScreen .cover .cv-top .cv-time,#deviceScreen .cover .cv-place{color:rgba(255,255,255,.68);letter-spacing:.1em}
+#deviceScreen .cover .cv-kicker{
+  margin-top:46px;font-family:var(--serif);font-size:11.5px;letter-spacing:.26em;
+  color:rgba(255,255,255,.86);
+}
+#deviceScreen .cover .cv-title{
+  font-family:var(--serif);font-size:45px;line-height:1.2;font-weight:800;letter-spacing:.12em;
+  color:#fff;text-shadow:0 12px 38px rgba(0,0,0,.6);margin:14px 0 6px;
+}
+#deviceScreen .cover .cv-rule{width:70px;height:1px;margin-top:20px;opacity:1;
+  background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0))}
+#deviceScreen .cover .cv-goal{
+  margin-top:16px;padding:10px 13px;border-radius:6px;
+  background:rgba(var(--night),.42);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);
+}
+#deviceScreen .cover .cv-goal-k{color:rgba(255,255,255,.6);letter-spacing:.22em}
+#deviceScreen .cover .cv-goal b{color:#fff;letter-spacing:.04em}
+#deviceScreen .cover .cv-lead{
+  background:rgba(var(--night),.46);border:1px solid rgba(255,255,255,.16);border-radius:8px;
+  color:rgba(255,255,255,.9);backdrop-filter:blur(12px);font-size:13px;line-height:2;
+  box-shadow:0 22px 44px -26px rgba(0,0,0,.85);
+}
+#deviceScreen .cover .cv-cta{
+  margin-top:14px;border-radius:8px;padding:16px;font-family:var(--serif);
+  font-size:15.5px;font-weight:750;letter-spacing:.2em;background:var(--accent-grad);color:#fff;
+  box-shadow:0 20px 38px -18px var(--accent),0 0 0 1px rgba(255,255,255,.3) inset;
+}
+#deviceScreen .cover .cv-foot{color:rgba(255,255,255,.62);letter-spacing:.1em}
+#deviceScreen .cover .cv-pass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:rgba(255,255,255,.86)}
+
+/* ---------------- 手机 / 页面卡：加一圈相纸框 ---------------- */
+#deviceScreen .ui-panel,#deviceScreen .sx-phone{
+  top:132px;width:min(310px,84%);height:min(342px,43%);border-radius:12px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 0 5px rgba(var(--night),.34),0 32px 62px -26px rgba(0,0,0,.8);
+}
+
+/* ---------------- 浮层与收尾 ---------------- */
+#deviceScreen .overlay{background:rgba(var(--night),.68);backdrop-filter:blur(7px)}
+#deviceScreen .modal{
+  position:relative;border:none;border-radius:11px;
+  background:linear-gradient(180deg,#fff,#fbfaff);
+  box-shadow:0 44px 84px -32px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.55) inset;
+}
+#deviceScreen .modal::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent-grad);z-index:2}
+#deviceScreen .modal-h{padding:18px 18px 6px}
+#deviceScreen .modal-h h2{font-family:var(--serif);letter-spacing:.1em;font-size:17px}
+#deviceScreen .modal-h h2::before{content:"◆ ";color:var(--accent);font-size:9px;vertical-align:2px}
+#deviceScreen .modal-b{padding:14px 18px 22px}
+#deviceScreen .g-card{border-radius:9px}
+#deviceScreen .ending-hero h2{font-family:var(--serif);letter-spacing:.08em}
+#deviceScreen .ending-hero .er{letter-spacing:.32em}
+#deviceScreen .ending-text{border-radius:9px;line-height:2}
+#deviceScreen .toast{
+  bottom:64px;background:rgba(var(--night),.93);border:1px solid rgba(255,255,255,.14);
+  border-radius:6px;letter-spacing:.06em;
+}
+body{background:radial-gradient(900px 640px at 50% -10%,var(--accent-soft,#f0ecff),transparent 70%),linear-gradient(180deg,#f8f7fd,#ecf0f8)}
+#deviceScreen .delta-flash{
+  background:rgba(var(--night),.9);border:1px solid rgba(255,255,255,.16);border-radius:8px;
+  box-shadow:0 22px 46px -18px rgba(0,0,0,.85);backdrop-filter:blur(10px);
+}
+#deviceScreen .df-label{color:rgba(255,255,255,.6);letter-spacing:.26em}
+
+/* 小屏：压缩留白 */
+@media (max-height:760px){
+  #deviceScreen .vn-ambience{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #deviceScreen .ui-panel,#deviceScreen .sx-phone{top:112px;height:min(300px,44%)}
+}
+@media (max-height:740px){
+  #deviceScreen .vn-text{font-size:14.4px;line-height:1.85}
+}
+
 </style>
 </head>
 <body>
@@ -755,7 +1165,7 @@ em{font-style:normal}
       <!-- 首页 -->
       <main id="screen-home" class="screen">
         <section class="hero">
-          <div class="hero-kicker">文字 · 养成 · 分支 · 多结局</div>
+          <div class="hero-kicker">橙光式 · 文字 · 养成 · 分支 · 多结局</div>
           <h1>五段人生，<em>随便开局</em>。</h1>
           <p class="hero-desc">点开就能玩的文字游戏。每个回合给你一件具体的事、几个不那么好选的选项，属性、经历与选择一路累积到结局。</p>
           <div class="hero-meta">
@@ -971,6 +1381,8 @@ window.SIMHUB_IMAGES={"idol":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD
   }
 
   function bindVN(){
+    var pv=$('vnPortrait'), dg=$('vnDialog');
+    if(pv&&dg&&pv.parentNode!==dg) dg.appendChild(pv);
     $('vnDialog').onclick=tapDialog;
     var t={vnAuto:function(){ toggleAuto(); },vnSkip:function(){ skipLines(); },vnSave:function(){ showSlots('save'); },
       vnLoad:function(){ showSlots('load'); },vnLog:showLog,vnGal:showGallery,vnKeep:showKeepsakes,vnSet:showSettings};
@@ -991,8 +1403,8 @@ window.SIMHUB_IMAGES={"idol":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD
     if(resumed && st.chainIdx===undefined) st.chainIdx=Math.min(st.turn-1,sim.chain?sim.chain.length:0);
     if(!resumed) persist();
     vn.phaseShown=phaseIdx();
-    if(!resumed) showCover();
     render();
+    if(!resumed) showCover();
   }
 
   /* ---------- 状态计算 ---------- */
@@ -1307,7 +1719,7 @@ window.SIMHUB_IMAGES={"idol":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD
   function renderEvent(ev){
     var pi=phaseIdx(); vnReset(); vn.mode='event'; setScene(ev,pi);
     var amb=sim.ambience||[], line=Array.isArray(amb[0])?(amb[pi]||amb[0]):amb;
-    $('vnAmbience').textContent=(line&&line.length)?rnd(line):'';
+    $('vnAmbience').innerHTML='<i class="vn-place-in">'+esc($('vnPlace').textContent||'')+'</i>'+esc((line&&line.length)?rnd(line):'');
     if(sim.skin==='phone'){
       $('vnSceneArt').innerHTML+=renderPhoneEvent(ev);
       vn.lines=[{name:sim.narrator||'旁白',text:'「'+ev.title+'」\n'+tag2hint(ev.tag)}];
@@ -1324,7 +1736,7 @@ window.SIMHUB_IMAGES={"idol":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD
   }
   function showLine(){
     clearInterval(vn.timer); clearTimeout(vn.autoTimer);
-    $('vnChoices').hidden=true; $('vnChoices').innerHTML=''; $('vnDialog').hidden=false;
+    $('vnChoices').hidden=true; $('vnChoices').innerHTML=''; $('vnDialog').hidden=false; $('vn').classList.remove('choosing');
     if($('talkReplies')){ $('talkReplies').hidden=true; $('talkReplies').innerHTML=''; }
     if(vn.seg>=vn.lines.length){
       if(vn.mode==='result') showResultReady(); else showChoices();
@@ -1427,7 +1839,7 @@ window.SIMHUB_IMAGES={"idol":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD
       h+='<button class="choice" data-ci="'+ev.choices.indexOf(c)+'"><div class="choice-t"><span class="num">'+(i+1)+'.</span>'+esc(c.t)+'</div>'+
         (c.d?'<div class="choice-d">'+esc(c.d)+'</div>':'')+'</button>';
     });
-    $('vnChoices').innerHTML=h; $('vnChoices').hidden=false; $('vnDialog').hidden=true;
+    $('vnChoices').innerHTML=h; $('vnChoices').hidden=false; $('vnDialog').hidden=true; $('vn').classList.add('choosing');
     Array.prototype.forEach.call($('vnChoices').querySelectorAll('.choice'),function(b){ b.onclick=function(){ choose(+b.dataset.ci); }; });
   }
   function choose(i){
@@ -1457,7 +1869,7 @@ window.SIMHUB_IMAGES={"idol":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD
     $('vnPlace').textContent=ph.name||'';
     vn.lines=[{name:(sim.narrator||'旁白'),text:r.out}];
     (r.ach||[]).forEach(function(a){ vn.lines.push({name:'系统',text:'🏅 解锁成就「'+a.name+'」 · '+(a.desc||'')}); });
-    $('vnAmbience').innerHTML='';
+    $('vnAmbience').innerHTML='<i class="vn-place-in">'+esc(ph.name||'')+'</i>';
     if(sim.skin==='phone') $('vnSceneArt').innerHTML+=sxResultPhone(r);
     else if(pageUI()) $('vnSceneArt').innerHTML+=renderPageResult(r);
     vn.seg=0; showLine();
